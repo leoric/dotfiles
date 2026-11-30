@@ -62,7 +62,10 @@ WORDCHARS=''    # Only alphanumerics count as word chars: ^W / Alt-Backspace sto
 # Carapace command completions (https://carapace.sh)
 export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
 export CARAPACE_LENIENT=1    # Don't fail on unknown flags
-source <(carapace _carapace)
+# Carapace emits `\\ ` for spaces and fzf-tab re-inserts it verbatim -> `foo\\ bar`; halve the backslashes
+_carapace_init=$(carapace _carapace)
+source <(print -r -- ${_carapace_init//'&& _describe'/'&& { valuesArr=("${(@)valuesArr//\\\\/\\}"); } && _describe'})
+unset _carapace_init # Don't keep the sinit script in the memory
 
 # Aliases and other sources
 if [ -d $HOME/.config/zsh.d ]; then
