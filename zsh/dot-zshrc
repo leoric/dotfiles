@@ -81,7 +81,7 @@ zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' 
 
 # Enable menu-style completion
 zstyle ':completion:*' complete-options true        # May conflit with carapace
-zstyle ':completion:*' menu select no               # fzf-tab compliant
+zstyle ':completion:*' menu no                      # fzf-tab compliant
 zstyle ':completion:*:descriptions' format '[%d]'   # Set descriptions format to enable group support
 
 # Carapace + FZF
@@ -107,9 +107,7 @@ zstyle ':completion:*' completer _complete _ignored _files # Fallback if carapac
 eval "$(zoxide init zsh)"
 
 # Keychain support
-if command -v keychain &>/dev/null; then
-  eval "$(keychain --eval --quiet id_rsa)"
-fi
+eval "$(keychain --eval --quiet id_rsa)"
 
 # Keybindings
 ## Home / End / Delete / Shift-Tab (normal + application mode)

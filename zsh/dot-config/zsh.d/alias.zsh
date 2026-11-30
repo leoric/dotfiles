@@ -2,32 +2,23 @@ alias alais='alias'
 alias ag='alias | grep'
 alias vim='nvim'
 alias vi='nvim'
+alias h='history'
+alias df='df -h'
+alias du='du -h'
+alias cal='cal -m' # calendar shows month
 
-if command -v eza >/dev/null 2>&1; then
-    # eza aliases
-    alias eza='eza --git --icons --color=auto --classify=auto --color-scale=all'
-    alias ls='eza'
-    alias lt='eza -la -T'
-    alias ll='eza -A'
-    alias la='eza -a'
-    alias l1='eza -1'
-    alias lo='eza -l@'
-    alias l='eza -la'
-    alias t='eza -T'
-else
-    # Fallback standard ls aliases
-    alias ls='ls --color=auto -F'
-    alias ll='ls -A'
-    alias la='ls -a'
-    alias l1='ls -1'
-    alias l='ls -al'
-fi
+alias find='fd'
+alias grep='rg'
 
-# Search shortcut (works for both eza and standard ls)
-alias lg='la | grep'
+alias tm='tmux'
+alias tma='tm att -t'
+alias tmaa='tm att -t 0'
+
+alias psa='ps afux'
+alias psg='ps aux | grep'
 
 alias md='mkdir -p'
-alias rd='rmdir'
+alias rd='rmdir' # removes empty dirs only
 
 alias _='sudo ' # space is for recursive alias expnasion
 alias please='sudo ' # space is for recursive alias expnasion
@@ -35,7 +26,20 @@ alias cpr='cp -r'
 alias cps='_ cp -r'
 alias rms='_ rm -r'
 alias mvs='_ mv'
-alias vis='_ vim'
+alias vis='_ vi '
+
+# eza aliases
+alias eza='eza --git --icons --color=auto --classify=auto --color-scale=all'
+alias ls='eza'
+alias l='ls -la'
+alias ll='ls -A'
+alias la='ls -a'
+alias l1='ls -1'
+alias lo='eza -l@' # special attributes
+alias lt='eza -la -T' # tree
+alias t='eza -T' # short tree
+
+alias lg='la | rg -d 1' # equals to `la | grep`
 
 case "$OSTYPE" in
     darwin*)
@@ -75,55 +79,41 @@ case "$OSTYPE" in
         ;;
 esac
 
-alias h='history'
-alias grep='grep -E'
-alias df='df -h'
-alias du='du -h'
-alias cal='cal -m' # calendar shows month
-
-alias tm='tmux'
-alias tma='tm att -t'
-alias tmaa='tm att -t 0'
-alias psa='ps afux'
-alias psg='ps aux | grep'
-
 alias fp='ffprobe'
 alias dv='yt-dlp'
 
-if [ -n "$ZSH_VERSION" ]; then
-    alias mmv='noglob zmv -W' # `mmv *.jpg *.jpeg`, while zmv is `zmv '(*) - (*).png' '$2 - $1.png'`
+alias mmv='noglob zmv -W' # `mmv *.jpg *.jpeg`, while zmv is `zmv '(*) - (*).png' '$2 - $1.png'`
 
-    alias -g F='--filter'
-    alias -g T='--testdox'
-    alias -g M='|more'
-    alias -g L='|less'
-    alias -g H='|head'
-    alias -g T='|tail'
-    alias -g N='2>/dev/null'
-    alias -g G='|grep'
-    alias -g GI='|grep -i'
-    alias -g GN='|grep -n'
-    alias -g S='|sort'
-    alias -g SU='|sort -u'
-    alias -g C='|pbcopy' # copy to clipboard
+alias -g F='--filter'
+alias -g T='--testdox'
+alias -g M='|more'
+alias -g L='|less'
+alias -g H='|head'
+alias -g T='|tail'
+alias -g N='2>/dev/null'
+alias -g G='|grep'
+alias -g GI='|grep -i'
+alias -g GN='|grep -n'
+alias -g S='|sort'
+alias -g SU='|sort -u'
+alias -g C='|pbcopy' # copy to clipboard
 
-    alias -g KU='| iconv -c -f koi8r -t utf8'
-    alias -g CU='| iconv -c -f cp1251 -t utf8'
-    alias -g UK='| iconv -c -f utf8 -t koi8r'
-    alias -g UC='| iconv -c -f utf8 -t cp1251'
+alias -g KU='| iconv -c -f koi8r -t utf8'
+alias -g CU='| iconv -c -f cp1251 -t utf8'
+alias -g UK='| iconv -c -f utf8 -t koi8r'
+alias -g UC='| iconv -c -f utf8 -t cp1251'
 
-    alias -s yaml='bat --language=yaml'
-    alias -s toml='bat --language=toml'
-    alias -s json='jless'
-    alias -s md='glow'
-    alias -s mp4='open'
-    alias -s mkv='open'
-    alias -s png='open'
-    alias -s jpg='open'
-    alias -s jpeg='open'
-    alias -s webp='open'
-    alias -s avif='open'
-fi
+alias -s yaml='bat --language=yaml'
+alias -s toml='bat --language=toml'
+alias -s json='jless'
+alias -s md='glow'
+alias -s mp4='open'
+alias -s mkv='open'
+alias -s png='open'
+alias -s jpg='open'
+alias -s jpeg='open'
+alias -s webp='open'
+alias -s avif='open'
 
 #
 if [[ "$OSTYPE" == linux* ]]; then

@@ -34,10 +34,10 @@ Required:
 - [`zoxide`](https://github.com/ajeetdsouza/zoxide) (`zsh/dot-zshrc` runs `zoxide init` unconditionally, so shell startup prints an error without it)
 - package manager like [Homebrew](https://brew.sh), apt or pacman
 
-Recommended (everything degrades gracefully unless noted):
-
 - `eza` for `ls`/`ll`/`la`/`lt` aliases (falls back to plain `ls`)
 - `nvim` (`vim` and `vi` are aliased to it)
+- `ripgrep`- a modern, fast, and user-friendly alternative to `grep`, written in Rust
+- `fd` - a modern, fast, and user-friendly alternative to `find`, written in Rust
 - `fzf` for fuzzy search of files and arguments and Git commit history browser (`glf`)
 - `vivid` for `LS_COLORS` (only used when no eza theme exists)
 - `keychain` for SSH agent handling (CLI wrapper around `ssh-agent`—not to be confused with the macOS Keychain app, though it can integrate with it)
@@ -47,20 +47,20 @@ Recommended (everything degrades gracefully unless noted):
 macOS:
 
 ```sh
-brew install stow zsh git zoxide eza neovim fzf ripgrep vivid keychain carapace
+brew install stow zsh git zoxide eza neovim fzf keychain vivid carapace ripgrep fd
 ```
 
 Arch / Garuda:
 
 ```sh
-sudo pacman -S stow zsh git zoxide eza neovim fzf ripgrep vivid keychain
+sudo pacman -S stow zsh git zoxide eza neovim fzf keychain vivid ripgrep fd
 # carapace: install from the AUR (e.g. paru -S carapace-bin) or see https://carapace-sh.github.io/carapace-bin/install.html
 ```
 
 Debian/Ubuntu:
 
 ```sh
-sudo apt install stow zsh git fzf ripgrep neovim keychain
+sudo apt install stow zsh git fzf neovim keychain ripgrep fd-find
 # zoxide, eza, vivid, and carapace: install from their own releases or package repositories
 # carapace install guide: https://carapace-sh.github.io/carapace-bin/install.html
 ```
