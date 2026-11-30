@@ -21,6 +21,9 @@ Each top-level directory is a [GNU Stow](https://www.gnu.org/software/stow/) pac
 | `tmux` | `tmux/dot-tmux.conf` | `~/.tmux.conf` | Optional tmux config (Solarized colours) |
 |-----|-----|-----|-----|
 | `nvim` | `nvim/dot-config/nvim/init.vim` | `~/.config/nvim/init.vim` | Optional Neovim config |
+|-----|-----|-----|-----|
+| `git` | `git/dot-gitconfig` | `~/.gitconfig` | Optional git config |
+| | `git/dot-gitignore.global` | `~/.gitignore.global` | Optional git ignores |
 
 ## Installation
 
@@ -88,7 +91,7 @@ stow --dotfiles -t "$HOME" zsh
 Optional packages:
 
 ```sh
-stow --dotfiles -t "$HOME" tmux nvim
+stow --dotfiles -t "$HOME" tmux nvim git
 ```
 
 Or everything at once:
@@ -241,7 +244,7 @@ exec zsh
 
 ```sh
 cd ~/dotfiles
-stow --dotfiles -D -t "$HOME" zsh tmux nvim
+stow --dotfiles -D -t "$HOME" zsh tmux nvim git
 rm -rf ~/.antidote ~/.cache/antidote-plugins.zsh
 ```
 

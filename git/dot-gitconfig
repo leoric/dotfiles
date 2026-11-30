@@ -1,0 +1,22 @@
+[include]
+    path = ~/.gitconfig.local
+[core]
+    autocrlf = input
+    editor = nvim
+    excludesfile = ~/.gitignore.global
+    pager = delta
+[pull]
+    rebase = false
+[init]
+    defaultBranch = main
+[push]
+    autoSetupRemote = true
+[interactive]
+    diffFilter = delta --color-only
+[delta]
+    navigate = true
+    dark = true
+    side-by-side = true
+    line-numbers = true
+[merge]
+    conflictstyle = zdiff3

@@ -1,0 +1,79 @@
+/*.patch
+
+# macOS System Files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Trashes
+.Spotlight-V100
+
+# Build / release artifacts
+build/
+dist/
+target/
+*.app
+*.dSYM
+*.zip
+
+# VSCodium / VS Code
+.vscode/
+*.code-workspace
+
+# Xcode / Apple Development
+DerivedData/
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+*.xcworkspace/*
+!*.xcworkspace/contents.xcworkmapping
+!*.xcworkspace/xcshareddata/
+*.xcuserstate
+*.xcscmblueprint
+*.hmap
+
+# Swift Package Manager
+.build/
+Packages/
+Package.resolved
+
+# Local Python / MLX runtime
+.venv/
+venv/
+env/
+
+# Local configuration and secrets
+.env
+.env.*
+HF_TOKEN
+*.token
+*.key
+
+# Runtime outputs
+logs/
+*.log
+session-recovery.json
+*.profraw
+
+# Model storage and model artifacts
+/models/
+*.safetensors
+*.gguf
+*.bin
+*.onnx
+*.mlx
+
+# Local agent skill bundles
+.agents/mattpocock-skills/
+.agents/external-tools/
+.agents/skills/
+
+# Temporary files
+tmp/
+*.tmp
+*.un~
+*.swp
+
+# Git files
+/*.patch
