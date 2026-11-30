@@ -118,9 +118,9 @@ bindkey '^[OH'  beginning-of-line           # HOME application mode
 bindkey '^[[F'  end-of-line                 # END
 bindkey '^[OF'  end-of-line                 # END application mode
 bindkey '^[[3~' delete-char                 # DELETE
-bindkey '^[[Z'  reverse-menu-complete       # shift + tab
+bindkey '^[[Z'  reverse-menu-complete       # shift + TAB
 bindkey '^U'    backward-kill-line          # ctrl + u
-bindkey '^[s'   toggle-sudo                 # alt + s sudo previous command
+bindkey '^[^['  toggle-sudo                 # double-ESC sudo previous command
 ## Terminal-specific
 case $TERM in
   *xterm*)
