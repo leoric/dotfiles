@@ -31,3 +31,8 @@ wp() {
 wpr() {
     wp "$1" && rm "$1"
 }
+
+# Convert .webp to .png using dwebp
+png() {
+    dwebp "$1" -o "$(basename "$1" .webp).png"
+}

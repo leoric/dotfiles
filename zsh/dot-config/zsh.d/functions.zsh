@@ -1,6 +1,13 @@
-# Convert .webp to .png using dwebp
-png() {
-    dwebp "$1" -o "$(basename "$1" .webp).png"
+# Open Sublime Text
+if [[ -x "/Applications/Sublime Text.app/Contents/SharedSupport/bin/subl" ]]; then
+    subl() {
+        "/Applications/Sublime Text.app/Contents/SharedSupport/bin/subl" "$@"
+    }
+fi
+
+# Change dir and list
+cl() {
+    cd "$@" && l
 }
 
 # Identifies read-only files before deletion.

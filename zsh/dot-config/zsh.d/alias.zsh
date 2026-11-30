@@ -1,5 +1,4 @@
 alias alais='alias'
-alias ag='alias | grep'
 alias vim='nvim'
 alias vi='nvim'
 alias h='history'
@@ -7,15 +6,13 @@ alias df='df -h'
 alias du='du -h'
 alias cal='cal -m' # calendar shows month
 
-alias find='fd'
-alias grep='rg'
+alias doc='tldr'
+alias dv='yt-dlp'
+alias fp='ffprobe'
 
 alias tm='tmux'
 alias tma='tm att -t'
 alias tmaa='tm att -t 0'
-
-alias psa='ps afux'
-alias psg='ps aux | grep'
 
 alias md='mkdir -p'
 alias rd='rmdir' # removes empty dirs only
@@ -39,61 +36,64 @@ alias lo='eza -l@' # special attributes
 alias lt='eza -la -T' # tree
 alias t='eza -T' # short tree
 
-alias lg='la | rg -d 1' # equals to `la | grep`
+alias psa='ps afux'
+alias psg='ps aux | rg'
+alias lg='la | rg'
+alias ag='alias | rg'
 
-case "$OSTYPE" in
-    darwin*)
-        alias bi='brew install'
-        alias br='brew remove'
-        alias bd='brew doctor'
-        alias bc='brew cleanup --prune=all'
-        ;;
+# OS-specific
+if [[ "$OSTYPE" == linux* ]]; then
+    alias open='xdg-open'
+    if (( $+commands[wl-paste] )); then
+        alias pbcopy='wl-copy'
+        alias pbpaste='wl-paste'
+    elif (( $+commands[xclip] )); then
+        alias pbcopy='xclip -selection clipboard'
+        alias pbpaste='xclip -o -selection clipboard'
+    fi
+fi
 
-    linux*)
-        if [[ -r /etc/os-release ]]; then
-            # Read os-release in a subshell so its variables (NAME, ID, etc.) don't pollute your shell
-            distro_id=$(. /etc/os-release && echo "$ID $ID_LIKE")
-        fi
+if (( $+commands[bat] )); then
+    alias cat='bat'
+elif (( $+commands[batcat] )); then
+    alias cat='batcat'
+fi
 
-        case "$distro_id" in
-            *ubuntu*|*debian*)
-                alias apti='_ apt install'
-                alias aptu='_ apt update'
-                alias aptr='_ apt remove'
-                alias apta='_ apt autoremove'
-                alias aptp='_ apt purge'
-                ;;
+## Package managers
+if (( $+commands[brew] )); then
+    alias bi='brew install'
+    alias br='brew remove'
+    alias bd='brew doctor'
+    alias bc='brew cleanup --prune=all'
+elif (( $+commands[apt] )); then
+    alias apti='_ apt install'
+    alias aptu='_ apt update'
+    alias aptr='_ apt remove'
+    alias apta='_ apt autoremove'
+    alias aptp='_ apt purge'
+elif (( $+commands[pacman] )); then
+    alias paci='_ pacman -S'
+    alias pacu='_ pacman -Syu'
+    alias pacr='_ pacman -Rns'
+    alias pacs='pacman -Ss'
+    alias pacq='pacman -Qs'
+    alias pacc='_ pacman -Sc'
+    # Remove orphaned packages (equivalent to apt autoremove)
+    alias paca='pacman -Qtdq | _ pacman -Rns -'
+fi
 
-            *arch*|*garuda*)
-                alias paci='_ pacman -S'
-                alias pacu='_ pacman -Syu'
-                alias pacr='_ pacman -Rns'
-                alias pacs='pacman -Ss'
-                alias pacq='pacman -Qs'
-                alias pacc='_ pacman -Sc'
-                # Remove orphaned packages (equivalent to apt autoremove)
-                alias paca='pacman -Qtdq | _ pacman -Rns -'
-                ;;
-        esac
-        unset distro_id
-        ;;
-esac
-
-alias fp='ffprobe'
-alias dv='yt-dlp'
 
 alias mmv='noglob zmv -W' # `mmv *.jpg *.jpeg`, while zmv is `zmv '(*) - (*).png' '$2 - $1.png'`
 
 alias -g F='--filter'
-alias -g T='--testdox'
 alias -g M='|more'
 alias -g L='|less'
 alias -g H='|head'
 alias -g T='|tail'
 alias -g N='2>/dev/null'
-alias -g G='|grep'
-alias -g GI='|grep -i'
-alias -g GN='|grep -n'
+alias -g G='|rg'
+alias -g GI='|rg -i'
+alias -g GN='|rg -n'
 alias -g S='|sort'
 alias -g SU='|sort -u'
 alias -g C='|pbcopy' # copy to clipboard
@@ -115,26 +115,5 @@ alias -s jpeg='open'
 alias -s webp='open'
 alias -s avif='open'
 
-#
-if [[ "$OSTYPE" == linux* ]]; then
-    if (( $+commands[wl-paste] )); then
-        alias pbpaste='wl-paste'
-    elif (( $+commands[xclip] )); then
-        alias pbpaste='xclip -o -selection clipboard'
-    fi
-fi
-
 # Global python environment
 alias venv='source $PYTHON_DEFAULT_VENV/bin/activate'
-
-# Open Sublime Text
-if [[ -x "/Applications/Sublime Text.app/Contents/SharedSupport/bin/subl" ]]; then
-    subl() {
-        "/Applications/Sublime Text.app/Contents/SharedSupport/bin/subl" "$@"
-    }
-fi
-
-# Change dir and list
-cl() {
-    cd "$@" && l
-}

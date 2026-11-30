@@ -13,13 +13,13 @@ Each top-level directory is a [GNU Stow](https://www.gnu.org/software/stow/) pac
 | `zsh` | `zsh/dot-zshrc` | `~/.zshrc` | Main interactive config: Antidote, completion, history, keybindings, fzf |
 | | `zsh/dot-zprofile` | `~/.zprofile` | Login-shell env: Homebrew, locale, pager, path, colors, secrets |
 | | `zsh/dot-config/zsh.d/` | `~/.config/zsh.d/` | Aliases and functions, sourced automatically |
-| | | | |
+|-----|-----|-----|-----|
 | | `zsh/dot-config/zsh.d/antidote-plugins.txt` | `~/.config/zsh.d/antidote-plugins.txt` | Plugin list that Antidote bundles |
-| | | | |
+|-----|-----|-----|-----|
 | | `zsh/dot-config/p10k/` | `~/.config/p10k/` | Powerlevel10k config (`p10k.zsh`) and theme (`p10k-theme.zsh`) |
-| | | | |
+|-----|-----|-----|-----|
 | `tmux` | `tmux/dot-tmux.conf` | `~/.tmux.conf` | Optional tmux config (Solarized colours) |
-| | | | |
+|-----|-----|-----|-----|
 | `nvim` | `nvim/dot-config/nvim/init.vim` | `~/.config/nvim/init.vim` | Optional Neovim config |
 
 ## Installation
@@ -35,6 +35,7 @@ Required:
 - package manager like [Homebrew](https://brew.sh), apt or pacman
 
 - `eza` for `ls`/`ll`/`la`/`lt` aliases (falls back to plain `ls`)
+- `bat` for syntax-highlighted file viewing (`cat` replacement)
 - `nvim` (`vim` and `vi` are aliased to it)
 - `ripgrep`- a modern, fast, and user-friendly alternative to `grep`, written in Rust
 - `fd` - a modern, fast, and user-friendly alternative to `find`, written in Rust
@@ -47,22 +48,22 @@ Required:
 macOS:
 
 ```sh
-brew install stow zsh git zoxide eza neovim fzf keychain vivid carapace ripgrep fd
+brew install stow zsh git zoxide eza bat neovim fzf keychain vivid carapace ripgrep fd
 ```
 
 Arch / Garuda:
 
 ```sh
-sudo pacman -S stow zsh git zoxide eza neovim fzf keychain vivid ripgrep fd
-# carapace: install from the AUR (e.g. paru -S carapace-bin) or see https://carapace-sh.github.io/carapace-bin/install.html
+sudo pacman -S stow zsh git zoxide eza bat neovim fzf keychain vivid ripgrep fd
+# carapace: install from the AUR (e.g. paru -S carapace-bin) or see [https://carapace-sh.github.io/carapace-bin/install.html](https://carapace-sh.github.io/carapace-bin/install.html)
 ```
 
 Debian/Ubuntu:
 
 ```sh
-sudo apt install stow zsh git fzf neovim keychain ripgrep fd-find
+sudo apt install stow zsh git bat fzf neovim keychain ripgrep fd-find
 # zoxide, eza, vivid, and carapace: install from their own releases or package repositories
-# carapace install guide: https://carapace-sh.github.io/carapace-bin/install.html
+# carapace install guide: [https://carapace-sh.github.io/carapace-bin/install.html](https://carapace-sh.github.io/carapace-bin/install.html)
 ```
 
 ### 2. Clone the repo
