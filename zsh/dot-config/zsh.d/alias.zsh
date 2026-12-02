@@ -61,7 +61,9 @@ fi
 
 ## Package managers
 if (( $+commands[brew] )); then
+    alias b='brew'
     alias bi='brew install'
+    alias bu='brew update'
     alias br='brew remove'
     alias bd='brew doctor'
     alias bc='brew cleanup --prune=all'
