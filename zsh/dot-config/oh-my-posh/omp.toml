@@ -1,0 +1,225 @@
+#:schema https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json
+version = 4
+final_space = true
+
+# Palette = Gruvbox dark. The light set below overrides it
+# when OMP_THEME=light (exported by the zsh snippet, same detection as before).
+[palette]
+bg0h = '#1d2021'
+bg0 = '#282828'
+bg1 = '#3c3836'
+bg2 = '#504945'
+bg3 = '#665c54'
+bg4 = '#7c6f64'
+fg = '#ebdbb2'
+gray = '#a89984'
+red = '#fb4934'
+green = '#b8bb26'
+yellow = '#fabd2f'
+blue = '#83a598'
+purple = '#d3869b'
+aqua = '#8ec07c'
+orange = '#fe8019'
+rosewater = '#f5e0dc'
+sapphire = '#74c7ec'
+lavender = '#b4befe'
+
+[palettes]
+template = '{{ if eq .Env.OMP_THEME "light" }}light{{ end }}'
+
+[palettes.list.light]
+bg0h = '#fdfcfa'
+bg0 = '#f8f6f3'
+bg1 = '#f3f0eb'
+bg2 = '#e6e1da'
+bg3 = '#ddd8d1'
+bg4 = '#c4bfb8'
+fg = '#3d3a36'
+gray = '#9a948c'
+red = '#c75a4d'
+green = '#5a9a52'
+yellow = '#b8943a'
+blue = '#5a7cc7'
+purple = '#9b6bb8'
+aqua = '#4a9a9a'
+orange = '#8a603f'
+rosewater = '#efc0b8'
+sapphire = '#5a9ac7'
+lavender = '#9b8ac4'
+
+# Transient prompt: after Enter the whole prompt collapses to "HH:MM:SS ❯" (time = when you pressed Enter).
+[transient_prompt]
+background = 'transparent'
+pre_render = false   # evaluate `now` at Enter, not ahead of time (only matters if streaming is enabled)
+foreground_templates = ['{{ if gt .Code 0 }}p:red{{ else }}p:green{{ end }}']
+template = '<p:gray>{{ now | date "15:04:05" }}</> ❯ '
+
+# ---------------------------------------------------------------- left
+[[blocks]]
+type = 'prompt'
+alignment = 'left'
+newline = true
+
+  [[blocks.segments]]
+  type = 'os'
+  style = 'powerline'
+  leading_powerline_symbol = "\ue0b6"
+  powerline_symbol = "\ue0b4"
+  foreground = '#080808'
+  background = '#c6c6c6'
+  template = ' {{ .Icon }} '
+
+  [[blocks.segments]]
+  type = 'path'
+  style = 'powerline'
+  powerline_symbol = "\ue0b4"
+  foreground = 'p:fg'
+  background = 'p:bg2'
+  template = ' {{ .Path }} '
+    [blocks.segments.options]
+    style = 'powerlevel'   # p10k-like shortening
+    max_width = 80
+
+  # Git: background follows repo state (same precedence as p10k: conflicted > modified > untracked > clean)
+  [[blocks.segments]]
+  type = 'git'
+  style = 'powerline'
+  powerline_symbol = "\ue0b4"
+  foreground = 'p:bg0h'
+  background = 'p:aqua'
+  background_templates = [
+    '{{ if or (gt .Working.Unmerged 0) (gt .Staging.Unmerged 0) }}p:red{{ end }}',
+    '{{ if or .Staging.Changed (gt (add .Working.Modified .Working.Added .Working.Deleted) 0) }}p:yellow{{ end }}',
+    '{{ if gt .Working.Untracked 0 }}p:lavender{{ end }}',
+  ]
+  template = ' {{ .HEAD }}{{ with .Behind }} ⇣{{ . }}{{ end }}{{ with .Ahead }} ⇡{{ . }}{{ end }}{{ with .StashCount }} *{{ . }}{{ end }}{{ with .Working.Unmerged }} ~{{ . }}{{ end }}{{ with (add .Staging.Added .Staging.Modified .Staging.Deleted) }} +{{ . }}{{ end }}{{ with (add .Working.Added .Working.Modified .Working.Deleted) }} !{{ . }}{{ end }}{{ with .Working.Untracked }} ?{{ . }}{{ end }} '
+    [blocks.segments.options]
+    branch_icon = "\uf126 "
+    branch_template = '{{ trunc 32 .Branch }}'
+    disable_with_jj = true   # in a colocated jj repo the jujutsu segment below takes over
+
+  # Jujutsu (optional): only renders inside a jj repo. Yellow when the working copy has changes.
+  [[blocks.segments]]
+  type = 'jujutsu'
+  style = 'powerline'
+  powerline_symbol = "\ue0b4"
+  foreground = 'p:bg0h'
+  background = 'p:aqua'
+  background_templates = ['{{ if .Working.Changed }}p:yellow{{ end }}']
+  template = ' {{ .ChangeID }}{{ with .ClosestBookmarks }} {{ . }}{{ end }}{{ with .AheadCount }} ⇡{{ . }}{{ end }}{{ if .Working.Changed }} {{ .Working.String }}{{ end }} '
+
+# ---------------------------------------------------------------- right
+[[blocks]]
+type = 'rprompt'
+
+  [[blocks.segments]]
+  type = 'status'
+  style = 'diamond'
+  leading_diamond = "\ue0b6"
+  trailing_diamond = "\ue0b4"
+  foreground = 'p:green'
+  background = 'p:bg2'
+  foreground_templates = ['{{ if gt .Code 0 }}p:rosewater{{ end }}']
+  background_templates = ['{{ if gt .Code 0 }}p:red{{ end }}']
+  template = ' {{ if gt .Code 0 }}✘ {{ .Code }}{{ end }} '
+    [blocks.segments.options]
+    always_enabled = false
+
+  [[blocks.segments]]
+  type = 'executiontime'
+  style = 'diamond'
+  leading_diamond = "\ue0b6"
+  trailing_diamond = "\ue0b4"
+  foreground = 'p:bg0h'
+  background = 'p:blue'
+  template = ' {{ .FormattedMs }} '
+    [blocks.segments.options]
+    threshold = 3000
+    style = 'round'
+
+  # p10k background_jobs
+  [[blocks.segments]]
+  type = 'text'
+  style = 'diamond'
+  leading_diamond = "\ue0b6"
+  trailing_diamond = "\ue0b4"
+  foreground = 'p:aqua'
+  background = 'p:bg1'
+  template = '{{ if gt .Jobs 0 }} ⚙ {{ end }}'
+
+  [[blocks.segments]]
+  type = 'python'
+  style = 'diamond'
+  leading_diamond = "\ue0b6"
+  trailing_diamond = "\ue0b4"
+  foreground = 'p:bg0h'
+  background = 'p:rosewater'
+  template = " \ue73c {{ with .Venv }}{{ . }} {{ end }}{{ .Full }} "
+    [blocks.segments.options]
+    fetch_virtual_env = true
+
+  [[blocks.segments]]
+  type = 'node'
+  style = 'diamond'
+  leading_diamond = "\ue0b6"
+  trailing_diamond = "\ue0b4"
+  foreground = 'p:bg0h'
+  background = 'p:green'
+  template = " \ue718 {{ .Full }} "
+
+  [[blocks.segments]]
+  type = 'go'
+  style = 'diamond'
+  leading_diamond = "\ue0b6"
+  trailing_diamond = "\ue0b4"
+  foreground = 'p:bg0h'
+  background = 'p:sapphire'
+  template = " \ue627 {{ .Full }} "
+
+  [[blocks.segments]]
+  type = 'rust'
+  style = 'diamond'
+  leading_diamond = "\ue0b6"
+  trailing_diamond = "\ue0b4"
+  foreground = 'p:bg0h'
+  background = 'p:orange'
+  template = " \ue7a8 {{ .Full }} "
+
+  # p10k context: only for root / ssh
+  [[blocks.segments]]
+  type = 'session'
+  style = 'diamond'
+  leading_diamond = "\ue0b6"
+  trailing_diamond = "\ue0b4"
+  foreground = 'p:fg'
+  background = 'p:bg1'
+  foreground_templates = ['{{ if .Root }}p:red{{ end }}']
+  background_templates = ['{{ if .Root }}p:bg0{{ end }}']
+  template = '{{ if or .SSHSession .Root }} {{ .UserName }}@{{ .HostName }} {{ end }}'
+
+# only appear while you type these commands.
+[[tooltips]]
+type = 'kubectl'
+tips = ['kubectl', 'helm', 'kubens', 'kubectx', 'oc', 'istioctl', 'k9s', 'helmfile', 'flux', 'stern', 'kubeseal', 'skaffold', 'kubecolor']
+style = 'diamond'
+leading_diamond = "\ue0b6"
+trailing_diamond = "\ue0b4"
+foreground = 'p:bg0h'
+background = 'p:purple'
+template = " \U000F10FE {{ .Context }}{{ with .Namespace }}/{{ . }}{{ end }} "
+
+[[tooltips]]
+type = 'aws'
+tips = ['aws', 'awless', 'cdk', 'terraform', 'tofu', 'pulumi', 'terragrunt']
+style = 'diamond'
+leading_diamond = "\ue0b6"
+trailing_diamond = "\ue0b4"
+foreground = 'p:bg0h'
+background = 'p:orange'
+template = " \ue7ad {{ .Profile }}{{ with .Region }} {{ . }}{{ end }} "
+
+# ---------------------------------------------------------------- right
+[secondary_prompt]
+foreground = 'p:green'
+background = 'transparent'
+template= '❯❯ '

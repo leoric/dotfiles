@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/), separated into per-tool packages (`zsh`, `tmux`, `nvim`). The `zsh` package is built around [Antidote](https://github.com/mattmc3/antidote) (plugin manager) and [Powerlevel10k](https://github.com/romkatv/powerlevel10k) (prompt), with aliases and helper functions split into small files under `zsh/dot-config/zsh.d/`.
+Personal dotfiles managed with [GNU Stow](https://www.gnu.org/software/stow/), separated into per-tool packages (`zsh`, `tmux`, `nvim`). The `zsh` package is built around [Antidote](https://github.com/mattmc3/antidote) (plugin manager) and [oh-my-posh](https://ohmyposh.dev/docs/installation) (prompt), with aliases and helper functions split into small files under `zsh/dot-config/zsh.d/`.
 
 Works on macOS and Linux. Some helpers are macOS-only (see [Platform notes](#platform-notes)).
 
@@ -16,7 +16,7 @@ Each top-level directory is a [GNU Stow](https://www.gnu.org/software/stow/) pac
 |-----|-----|-----|-----|
 | | `zsh/dot-config/zsh.d/antidote-plugins.txt` | `~/.config/zsh.d/antidote-plugins.txt` | Plugin list that Antidote bundles |
 |-----|-----|-----|-----|
-| | `zsh/dot-config/p10k/` | `~/.config/p10k/` | Powerlevel10k config (`p10k.zsh`) and theme (`p10k-theme.zsh`) |
+| | `zsh/dot-config/oh-my-posh/` | `~/.config/oh-my-posh/` | ph-my-posh config and theme |
 |-----|-----|-----|-----|
 | `tmux` | `tmux/dot-tmux.conf` | `~/.tmux.conf` | Optional tmux config (Solarized colours) |
 |-----|-----|-----|-----|
@@ -45,19 +45,22 @@ Required:
 - `fzf` for fuzzy search of files and arguments and Git commit history browser (`glf`)
 - `vivid` for `LS_COLORS` (only used when no eza theme exists)
 - `keychain` for SSH agent handling (CLI wrapper around `ssh-agent`—not to be confused with the macOS Keychain app, though it can integrate with it)
-- [`carapace`](https://carapace-sh.github.io/carapace-bin/install.html) for multi-shell argument completions
+- [carapace](https://carapace-sh.github.io/carapace-bin/install.html) for multi-shell argument completions
+- [oh-my-posh](https://ohmyposh.dev/) - a modern prompt
 - A [Nerd Font](https://www.nerdfonts.com/) in your terminal, so Powerlevel10k and eza icons render
 
 macOS:
 
 ```sh
-brew install stow zsh git zoxide eza bat neovim fzf keychain vivid carapace ripgrep fd
+brew install stow zsh git zoxide eza bat neovim fzf keychain vivid carapace ripgrep fd jandedobbeleer/oh-my-posh/oh-my-posh
 ```
 
 Arch / Garuda:
 
 ```sh
 sudo pacman -S stow zsh git zoxide eza bat neovim fzf keychain vivid ripgrep fd
+# oh-my-posh: see [https://ohmyposh.dev/docs/installation/linux](https://ohmyposh.dev/docs/installation/linux)
+curl -s https://ohmyposh.dev/install.sh | bash -s
 # carapace: install from the AUR (e.g. paru -S carapace-bin) or see [https://carapace-sh.github.io/carapace-bin/install.html](https://carapace-sh.github.io/carapace-bin/install.html)
 ```
 
@@ -65,6 +68,8 @@ Debian/Ubuntu:
 
 ```sh
 sudo apt install stow zsh git bat fzf neovim keychain ripgrep fd-find
+# oh-my-posh: see [https://ohmyposh.dev/docs/installation/linux](https://ohmyposh.dev/docs/installation/linux)
+curl -s https://ohmyposh.dev/install.sh | bash -s
 # zoxide, eza, vivid, and carapace: install from their own releases or package repositories
 # carapace install guide: [https://carapace-sh.github.io/carapace-bin/install.html](https://carapace-sh.github.io/carapace-bin/install.html)
 ```
@@ -111,10 +116,10 @@ Stow refuses to overwrite existing files. If it reports a conflict, move the old
 Verify:
 
 ```sh
-ls -l ~/.zshrc ~/.zprofile ~/.config/zsh.d ~/.config/p10k
+ls -l ~/.zshrc ~/.zprofile ~/.config/zsh.d ~/.config/oh-my-posh
 ```
 
-Each should show `->` pointing into `~/dotfiles/zsh/...`. Where `~/.config/zsh.d` or `~/.config/p10k` didn't exist beforehand, Stow links the whole directory; otherwise it links the files inside.
+Each should show `->` pointing into `~/dotfiles/zsh/...`. Where `~/.config/zsh.d` or `~/.config/oh-my-posh` didn't exist beforehand, Stow links the whole directory; otherwise it links the files inside.
 
 #### `zsh.d`: all files vs. a selection
 
@@ -163,16 +168,6 @@ To install Antidote ahead of time instead:
 git clone --depth=1 https://github.com/mattmc3/antidote.git ~/.antidote
 ```
 
-### 5. The prompt
-
-On first start Powerlevel10k will launch its configuration wizard. If it doesn't, run:
-
-```sh
-p10k configure
-```
-
-`p10k configure` rewrites `~/.config/p10k/p10k.zsh`, which `~/.zshrc` sources automatically. That file is a symlink to `zsh/dot-config/p10k/p10k.zsh` in the repo, so the new settings show up in `git diff`. `p10k-theme.zsh` in the same directory is sourced afterwards and applies the light/dark colour adjustments.
-
 ## Day-to-day usage
 
 **Add or remove a plugin:** edit `zsh/dot-config/zsh.d/antidote-plugins.txt` (symlinked to `~/.config/zsh.d/antidote-plugins.txt`) and open a new shell. `~/.zshrc` regenerates `~/.cache/antidote-plugins.zsh` whenever the `.txt` file is newer.
@@ -204,7 +199,6 @@ exec zsh
 | `djui/alias-tips` | Reminds you of an existing alias for the command you ran |
 | `jreese/zsh-titles` | Terminal/tmux titles from location and task |
 | `MichaelAquilina/zsh-auto-notify` | Desktop notifications for long commands |
-| `romkatv/powerlevel10k` | Prompt theme |
 | `zsh-users/zsh-autosuggestions` | Fish-style suggestions |
 | `zsh-users/zsh-completions` | Extra completion definitions |
 | `zsh-users/zsh-history-substring-search` | Up/Down arrows search history by substring |
@@ -255,6 +249,6 @@ Stow only removes the symlinks it created. Restore any files you moved aside bef
 - **`zoxide: command not found` on startup.** Install zoxide, or comment out the `eval "$(zoxide init zsh)"` line.
 - **Aliases/functions missing.** Check `ls -l ~/.config/zsh.d`: the link must exist and not be broken, and filenames must end in `sh`.
 - **Plugins not loading after editing the list.** Make sure `~/.config/zsh.d/antidote-plugins.txt` is a working symlink to `zsh/dot-config/zsh.d/antidote-plugins.txt`; if so, delete `~/.cache/antidote-plugins.zsh` and run `exec zsh`.
-- **Broken icons, arrows, or boxes in prompt or `ls`.** Powerlevel10k and `eza` use Powerline and Nerd Font glyphs; set a Nerd Font in your terminal profile.
+- **Broken icons, arrows, or boxes in prompt or `ls`.** oh-my-posh and `eza` use Powerline and Nerd Font glyphs; set a Nerd Font in your terminal profile.
 - **Stow reports a conflict ("existing target is not owned by stow").** A real file or an old symlink is in the way. Move or remove it and run `stow` again.
 - **Slow first start.** Antidote is cloning all plugins; later starts use the cached `~/.cache/antidote-plugins.zsh`.
