@@ -74,6 +74,14 @@ alias gmt='git mergetool --no-prompt'
 alias gmtvim='git mergetool --no-prompt --tool=vimdiff'
 alias gmum='git merge upstream/main'
 
+alias gra='git remote add'
+alias grb='git rebase'
+alias grba='git rebase --abort'
+alias grbc='git rebase --continue'
+alias grbi='git rebase -i'
+alias grbm='git rebase main'
+alias grbs='git rebase --skip'
+
 alias gu='git pull'
 alias guum='git pull upstream main'
 alias gup='git pull --rebase'
@@ -90,33 +98,28 @@ alias gt='git tag'            # Create or list tags
 alias gtd='git tag -d'        # Delete a local tag
 alias gtp='git push --tags'   # Push all tags to remote
 
-alias gr='git remote'
-alias gra='git remote add'
-alias grb='git rebase'
-alias grba='git rebase --abort'
-alias grbc='git rebase --continue'
-alias grbi='git rebase -i'
-alias grbm='git rebase main'
-alias grbs='git rebase --skip'
-alias grh='git reset HEAD'
-alias grhh='git reset HEAD --hard'
-alias gru='git reset --'
-alias gr1='git reset --soft HEAD~1'
+alias gr1='git reset --soft HEAD~1' # "uncommit" last commit into staged
+alias grhh='git reset --hard HEAD'
+
 alias grmv='git remote rename'
 alias grrm='git remote remove'
 alias grset='git remote set-url'
-alias grt='cd $(git rev-parse --show-toplevel || echo ".")'
 alias grup='git remote update'
 alias grv='git remote -v'
+
+# Navigates your terminal to the root directory of the current Git repository.
+# If you aren't inside a Git repository,
+# it safely keeps you in your current directory instead of throwing an error
+alias groot='cd "$(git rev-parse --show-toplevel || echo ".")"'
+
+alias gr='git restore'
+alias grs='git restore --staged'
 
 alias gs='git status'
 alias gss='git status -s' # short
 
 alias gsh='git show'
 alias gsps='git show --pretty=short --show-signature'
-
-alias gsd='git svn dcommit'
-alias gsr='git svn rebase'
 
 alias gsi='git submodule init'
 alias gsu='git submodule update'
@@ -131,8 +134,6 @@ alias gsts='git stash show --text'
 alias gts='git tag -s'
 alias gtv='git tag | sort -V'
 
-alias gunignore='git update-index --no-assume-unchanged'
-
 alias gwip='git add -A; git rm $(git ls-files --deleted) 2> /dev/null; git commit -m "--wip--"'
 alias gunwip='git log -n 1 | grep -q -c "\-\-wip\-\-" && git reset HEAD~1'
 
@@ -142,4 +143,25 @@ gcl() {
   local dir="${2:-${url:t:r}}"
 
   git clone --recursive "$url" "$dir" && cd "$dir"
+}
+
+# pack tracked files + untracked non-ignored files (respects .gitignore, .git/info/exclude, and core.excludesFile)
+gitzip() {
+  local output_zip="${1:-${PWD:t}.zip}"
+
+  if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    print -u2 "Error: Current directory is not inside a Git repository."
+    return 1
+  fi
+
+  rm -f -- "$output_zip"
+
+  git ls-files -z --cached --others --exclude-standard |
+    while IFS= read -r -d '' file; do
+      if [[ -e "$file" && "$file" != "$output_zip" && "$file" != "./$output_zip" ]]; then
+        printf '%s\n' "$file"
+      fi
+    done | zip -q -@ "$output_zip"
+
+  print "Created $output_zip"
 }
