@@ -9,6 +9,8 @@
 .Spotlight-V100
 
 # Build / release artifacts
+app/release/
+app/build/
 build/
 dist/
 target/
@@ -37,6 +39,11 @@ DerivedData/
 .build/
 Packages/
 Package.resolved
+
+# Android
+gradle/
+gradlew
+gradlew.bat
 
 # Local Python / MLX runtime
 .venv/
