@@ -71,14 +71,14 @@ if [ -d $HOME/.config/zsh.d ]; then
 fi
 
 # Autosuggestions
-ZSH_AUTOSUGGEST_STRATEGY=(history completion)   # Prioritize history for autosuggestions
+ZSH_AUTOSUGGEST_STRATEGY=(completion history)   # Prioritize available completions over history
 ZSH_AUTOSUGGEST_CLEAR_WIDGETS+=(history-substring-search-up history-substring-search-down)
 ZSH_AUTOSUGGEST_CLEAR_WIDGETS=("${(@)ZSH_AUTOSUGGEST_CLEAR_WIDGETS:#(up|down)-line-or-history}")
 
 setopt correct # Correct typos. Don't use `correctall`, it has too much false positives
 zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' 'l:|=* r:|=*' # Make completion case-insensitive
 
-# Enable menu-style completion
+# Menu-style completion (inferior to fzf)
 zstyle ':completion:*' complete-options true        # May conflit with carapace
 zstyle ':completion:*' menu no                      # fzf-tab compliant
 zstyle ':completion:*:descriptions' format '[%d]'   # Set descriptions format to enable group support
