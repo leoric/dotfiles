@@ -117,5 +117,8 @@ alias -s jpeg='open'
 alias -s webp='open'
 alias -s avif='open'
 
+alias ffmpeg='ffmpeg -hide_banner'
+alias ffprobe='ffprobe -hide_banner'
+
 # Global python environment
 alias venv='source $PYTHON_DEFAULT_VENV/bin/activate'
