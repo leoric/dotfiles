@@ -71,7 +71,48 @@ if [ -d $HOME/.config/zsh.d ]; then
 fi
 
 # Autosuggestions
-ZSH_AUTOSUGGEST_STRATEGY=(completion history)   # Prioritize available completions over history
+## Custom zsh-autosuggestions strategy that switches between history and completion
+## based on whether the cursor is completing a command/flag vs. a file/target:
+## - First word (`g`), flags (`--...`), or subcommands (`git a`) -> `history` first
+## - Trailing space (`git apply `, `rm `), paths, or file arguments -> `completion` first
+_zsh_autosuggest_strategy_smart() {
+  local buf="$1"
+  local trimmed="${buf#"${buf%%[![:space:]]*}"}"
+  [[ -z "$trimmed" ]] && return
+
+  # Commands whose very first argument is almost always a file or directory
+  local -a file_cmds=(rm mv cp cat bat less head tail nvim vim nano code cd ls mkdir touch chmod chown)
+
+  local -a words=(${=trimmed})
+  local current_word=""
+  [[ "$buf" != *[[:space:]] ]] && current_word="${trimmed##*[[:space:]]}"
+
+  local -a order
+  if [[ "$trimmed" != *[[:space:]]* ]]; then
+    # 1. Still typing the first word (e.g., `g`) -> history
+    order=(history completion)
+  elif [[ "$current_word" == -* ]]; then
+    # 2. Explicitly typing an option/flag (e.g., `git apply --`, `rm -f`) -> history
+    order=(history completion)
+  elif [[ "$buf" == *[[:space:]] || "$current_word" == */* ]]; then
+    # 3. Trailing space (`git apply `, `rm `) or path (`src/f`) -> completion
+    order=(completion history)
+  elif (( ${#words} >= 3 )) || (( ${file_cmds[(Ie)${words[1]}]} )); then
+    # 4. Typing a file/target argument (e.g., `git apply pat` or `rm foo`) -> completion
+    order=(completion history)
+  else
+    # 5. Mid-word 2nd token on subcommand-based CLIs (e.g., `git a`) -> history
+    order=(history completion)
+  fi
+
+  local strategy
+  for strategy in $order; do
+    _zsh_autosuggest_strategy_$strategy "$1"
+    [[ -n "$suggestion" ]] && return
+  done
+}
+
+ZSH_AUTOSUGGEST_STRATEGY=(smart)
 ZSH_AUTOSUGGEST_CLEAR_WIDGETS+=(history-substring-search-up history-substring-search-down)
 ZSH_AUTOSUGGEST_CLEAR_WIDGETS=("${(@)ZSH_AUTOSUGGEST_CLEAR_WIDGETS:#(up|down)-line-or-history}")
 
