@@ -18,7 +18,7 @@ ff1() {
     fi
 
     # Construct FFmpeg command
-    cmd=(ffmpeg -hide_banner -i "$1" "${codec[@]}" -c:a copy -preset fast -t 1)
+    cmd=(ffmpeg -hide_banner -i -loglevel error "$1" "${codec[@]}" -c:a copy -preset fast -t 1)
     [[ -n "$second_arg" ]] && cmd+=(-ss "$second_arg")
     cmd+=(-vf "${vf_stack[*]}" -y "${1%.*}_1.mp4")
 
@@ -215,7 +215,7 @@ ff() {
   _ff_pick_quality || return 1
 
   local out="${input_file%.*}_.$out_ext"
-  local -a cmd=(ffmpeg -hide_banner -i "$input_file" "${codec[@]}")
+  local -a cmd=(ffmpeg -hide_banner -loglevel error -i "$input_file" "${codec[@]}")
   [[ -n "$start_mark" ]] && cmd+=(-ss "$start_mark")
   if [[ -n "$end_mark" ]]; then
     if (( to_flag )); then cmd+=(-to "$end_mark"); else cmd+=(-t "$end_mark"); fi

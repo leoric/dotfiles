@@ -117,7 +117,7 @@ alias -s jpeg='open'
 alias -s webp='open'
 alias -s avif='open'
 
-alias ffmpeg='ffmpeg -hide_banner'
+alias ffmpeg='ffmpeg -hide_banner -loglevel error'
 alias ffprobe='ffprobe -hide_banner'
 
 # Global python environment
