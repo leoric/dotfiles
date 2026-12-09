@@ -58,10 +58,10 @@ WORDCHARS=''    # Only alphanumerics count as word chars: ^W / Alt-Backspace sto
 # Carapace command completions (https://carapace.sh)
 export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
 export CARAPACE_LENIENT=1    # Don't fail on unknown flags
-# Carapace emits `\\ ` for spaces and fzf-tab re-inserts it verbatim -> `foo\\ bar`; halve the backslashes
+# Carapace emits `\\ ` for spaces and `\"` around spaced git paths -> halve backslashes and strip outer `\"`
 _carapace_init=$(carapace _carapace)
-source <(print -r -- ${_carapace_init//'&& _describe'/'&& { valuesArr=("${(@)valuesArr//\\\\/\\}"); } && _describe'})
-unset _carapace_init # Don't keep the sinit script in the memory
+source <(print -r -- ${_carapace_init//'&& _describe'/'&& { local q="\\\""; valuesArr=("${(@)${(@)${(@)valuesArr//\\\\/\\}#$q}%$q}"); } && _describe'})
+unset _carapace_init # Don't keep the init script in memory
 
 # Aliases and other sources
 if [ -d $HOME/.config/zsh.d ]; then
