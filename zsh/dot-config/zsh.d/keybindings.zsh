@@ -73,6 +73,11 @@ copy-command() {
 zle -N copy-command
 bindkey '^Xc' copy-command
 
+# Wdit current command in editor
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '^X^E' edit-command-line
+
 # Expand aliases when pressing Space
 typeset -g _GLOBALIAS_EXPANDED=0
 

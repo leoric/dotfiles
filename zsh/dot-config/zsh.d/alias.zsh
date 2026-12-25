@@ -6,6 +6,9 @@ alias df='df -h'
 alias du='du -h'
 alias cal='cal -m' # calendar shows month
 
+alias hsync=' fc -RI'
+alias reload='exec zsh'
+
 alias doc='tldr'
 alias dv='yt-dlp'
 alias fp='ffprobe'
@@ -19,26 +22,26 @@ alias rd='rmdir' # removes empty dirs only
 
 alias _='sudo ' # space is for recursive alias expnasion
 alias please='sudo ' # space is for recursive alias expnasion
-alias cpr='cp -r'
-alias cps='_ cp -r'
+alias cpr='cp -R'
+alias cps='_ cp -R'
 alias rms='_ rm -r'
 alias mvs='_ mv'
 alias vis='_ vi '
 
 # eza aliases
 alias eza='eza --git --icons --color=auto --classify=auto --color-scale=all'
-alias ls='eza'
-alias l='ls -la'
-alias ll='ls -A'
-alias la='ls -a'
-alias l1='ls -1'
+alias l='eza -la'
+alias ls='eza -la --sort=date'
+alias ll='eza -A'
+alias la='eza -a'
+alias l1='eza -1'
+alias lg='ls | rg'
 alias lo='eza -l@' # special attributes
 alias lt='eza -la -T' # tree
 alias t='eza -T' # short tree
 
 alias psa='ps afux'
 alias psg='ps aux | rg'
-alias lg='la | rg'
 alias ag='alias | rg'
 
 # OS-specific
@@ -63,7 +66,6 @@ fi
 if (( $+commands[brew] )); then
     alias b='brew'
     alias bi='brew install'
-    alias bu='brew update'
     alias br='brew remove'
     alias bd='brew doctor'
     alias bc='brew cleanup --prune=all'
@@ -82,12 +84,21 @@ elif (( $+commands[pacman] )); then
     alias pacc='_ pacman -Sc'
     # Remove orphaned packages (equivalent to apt autoremove)
     alias paca='pacman -Qtdq | _ pacman -Rns -'
+    if (( $+commands[yay] )); then
+        alias yayi='_ yay -S'
+        alias yayu='_ yay -Syu'
+        alias yayr='_ yay -Rns'
+        alias yays='yay -Ss'
+        alias yayq='yay -Qs'
+        alias yayc='_ yay -Sc'
+        # Remove orphaned packages (equivalent to apt autoremove)
+        alias yaya='yay -Qtdq | _ yay -Rns -'
+    fi
 fi
 
 
 alias mmv='noglob zmv -W' # `mmv *.jpg *.jpeg`, while zmv is `zmv '(*) - (*).png' '$2 - $1.png'`
 
-alias -g F='--filter'
 alias -g M='|more'
 alias -g L='|less'
 alias -g H='|head'

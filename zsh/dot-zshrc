@@ -30,14 +30,18 @@ setopt auto_pushd          # Cd pushes the old dir onto the stack (`dirs -v`, `c
 setopt pushd_ignore_dups   # ...without duplicates
 
 # ZSH history settings
-setopt share_history        # Already has inc_append_history builtin
-setopt hist_save_no_dups    # No need for `hist_expire_dups_first`
+setopt inc_append_history_time  # Already has inc_append_history builtin
+setopt hist_save_no_dups
+setopt hist_find_no_dups
 setopt hist_ignore_all_dups
+setopt hist_no_functions    # Prevents multi-line shell function definitions from cluttering
 setopt hist_lex_words
 setopt hist_reduce_blanks
 setopt hist_fcntl_lock
 setopt hist_ignore_space    # Don't save commands beginning with a space
 setopt bang_hist            # csh-style history expansion with !
+## Prepend each entry with its Unix start timestamp and elapsed runtime in seconds (viewable via history -i)
+setopt extended_history
 
 SAVEHIST=5000
 HISTSIZE=5000     # How much commands to keep in memory
@@ -149,6 +153,20 @@ eval "$(zoxide init zsh)"
 # Keychain support
 eval "$(keychain --eval --quiet id_rsa)"
 
+# exec scripts from current dir without ./ if not in path
+command_not_found_handler() {
+  local cmd="$1"
+
+  if [[ "$cmd" == *.sh || "$cmd" == *.zsh || "$cmd" == *.bash || "$cmd" == *.py ]] && [[ -f "./$cmd" && -x "./$cmd" ]]; then
+    shift
+    "./$cmd" "$@"
+    return $?
+  fi
+
+  print -u2 -- "zsh: command not found: $cmd"
+  return 127
+}
+
 # Transient prompt shows time when commands were started
 autoload -Uz add-zle-hook-widget
 function _transient_prompt_with_time() {
@@ -194,5 +212,55 @@ function _terminal_is_dark() {
 _terminal_is_dark && export OMP_THEME=dark || export OMP_THEME=light
 
 eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/omp.toml)"
+
+# Show edit-command-line hint beneath the prompt when input spans multiple lines.
+typeset -gi _omp_ml_shown=0
+typeset -g  _omp_ml_last_prompt=""
+typeset -gi _omp_ml_prompt_w=0
+
+_omp_ml_hint_check() {
+  emulate -L zsh
+  setopt extendedglob
+
+  # Skip during rapid input bursts (e.g. large pastes)
+  (( PENDING > 0 )) && return
+
+  local is_ml=0
+  if [[ -n $PREBUFFER || $BUFFER == *$'\n'* ]]; then
+    is_ml=1
+  elif [[ -n $BUFFER ]]; then
+    # Cache visible width of the last line of $PROMPT; recompute only when it changes
+    if [[ $PROMPT != "$_omp_ml_last_prompt" ]]; then
+      _omp_ml_last_prompt=$PROMPT
+      local p=$PROMPT rest open='%{' close='%}'
+      while [[ $p == *"$open"*"$close"* ]]; do
+        rest=${p#*"$open"}
+        p=${p%%"$open"*}${rest#*"$close"}
+      done
+      p=${(%)p}
+      p=${p//$'\e'\[[0-9;:?]#[[:alpha:]]/}
+      p=${p//$'\e'\([[:alnum:]]/}
+      p=${p##*$'\n'}
+      _omp_ml_prompt_w=${(m)#p}
+    fi
+    (( _omp_ml_prompt_w + ${(m)#BUFFER} > COLUMNS )) && is_ml=1
+  fi
+
+  if (( is_ml && !_omp_ml_shown )); then
+    _omp_ml_shown=1
+    zle -M "Multiline — Ctrl+X Ctrl+E to edit in ${EDITOR:-nvim}"
+  elif (( !is_ml && _omp_ml_shown )); then
+    _omp_ml_shown=0
+    zle -M ''
+  fi
+}
+
+_omp_ml_hint_reset() {
+  _omp_ml_shown=0
+}
+
+autoload -Uz add-zle-hook-widget
+add-zle-hook-widget zle-line-pre-redraw _omp_ml_hint_check
+add-zle-hook-widget zle-line-init       _omp_ml_hint_reset
 
 # zprof | head -20    # profiling, see the first line

@@ -264,3 +264,13 @@ brew() {
         command brew "$@"
     fi
 }
+
+rl() {
+  local link="${1%/}"
+  if [[ ! -L "$link" ]]; then
+    echo "Error: '$1' is not a symlink." >&2
+    return 1
+  fi
+  local target
+  target=$(realpath "$link") && rm -rf "$target" && rm "$link"
+}

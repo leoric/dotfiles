@@ -24,13 +24,8 @@ target/
 
 # Xcode / Apple Development
 DerivedData/
-*.xcodeproj/*
-!*.xcodeproj/project.pbxproj
-!*.xcodeproj/xcshareddata/
-!*.xcodeproj/project.xcworkspace/
-*.xcworkspace/*
-!*.xcworkspace/contents.xcworkmapping
-!*.xcworkspace/xcshareddata/
+xcuserdata/
+*.xcodeproj/xuserdata/
 *.xcuserstate
 *.xcscmblueprint
 *.hmap
@@ -38,7 +33,6 @@ DerivedData/
 # Swift Package Manager
 .build/
 Packages/
-Package.resolved
 
 # Android
 gradle/
@@ -64,7 +58,6 @@ session-recovery.json
 *.profraw
 
 # Model storage and model artifacts
-/models/
 *.safetensors
 *.gguf
 *.bin

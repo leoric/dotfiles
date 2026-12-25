@@ -3,15 +3,22 @@ alias g='git'
 
 alias ga='git add'
 alias gaa='git add --all'
-alias gall='git add --all'
 alias gapa='git add --patch'
 
+alias gap='git apply'
+alias gar='git apply --reverse'
+
 alias gb='git branch'
-alias gba='git branch -a'
+alias gba='git branch -a' # list local and remote
+alias gbr='git branch --remote' # list remote
+alias gbm='git branch -m' # rename
+alias gbd='git branch -D' # delete
+alias gbnm='git branch --no-merged' # list all not merged int ocurrent
+# delete branches that are merged into current, protecting main:
 alias gbda='git branch --merged | command grep -vE "^(\*|\s*main\s*$)" | command xargs -n 1 git branch -d'
+
 alias gbl='git blame -b -w'
-alias gbnm='git branch --no-merged'
-alias gbr='git branch --remote'
+
 alias gbs='git bisect'
 alias gbsb='git bisect bad'
 alias gbsg='git bisect good'
@@ -39,9 +46,16 @@ alias gpristine='git reset --hard && git clean -dfx'
 alias gcount='git shortlog -sn'
 alias gcp='git cherry-pick'
 
-alias gd='git diff HEAD' # show both staged and unstaged
+# when called without args, show both staged and unstaged changes
+gd() {
+  if [[ $# -eq 0 ]]; then
+    git diff HEAD
+  else
+    git diff "$@"
+  fi
+}
+alias gdw='gd --word-diff' # shows inline, word-level changes rather than marking entire lines
 alias gdf='gd --name-status' # shows only status of every file
-alias gdw='gd --word-diff'
 
 alias gf='git fetch --all --prune'
 alias gfa='git fetch --all --prune --tags'
@@ -98,6 +112,7 @@ alias gt='git tag'            # Create or list tags
 alias gtd='git tag -d'        # Delete a local tag
 alias gtp='git push --tags'   # Push all tags to remote
 
+alias grh='git reset --hard'
 alias gr1='git reset --soft HEAD~1' # "uncommit" last commit into staged
 alias grhh='git reset --hard HEAD'
 
